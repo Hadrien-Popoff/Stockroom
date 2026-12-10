@@ -1,0 +1,111 @@
+:root {
+  --ink: #1d2733;
+  --ink-soft: #5b6877;
+  --sidebar: #1d2733;
+  --paper: #eef1f4;
+  --card: #ffffff;
+  --line: #d8dee5;
+  --signal: #f2b705;      /* jaune signalétique d'entrepôt */
+  --signal-ink: #3a2c00;
+  --ok: #2e7d5b;
+  --warn: #c77700;
+  --danger: #c8382f;
+  --radius: 6px;
+  --font: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-title: 'Barlow Condensed', 'Arial Narrow', var(--font);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+h1, h2, h3 { font-family: var(--font-title); letter-spacing: .01em; margin: 0; }
+h1 { font-size: 2rem; line-height: 1.1; }
+h2 { font-size: 1.35rem; }
+
+.page-head {
+  display: flex; align-items: end; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+}
+.page-head p { margin: .25rem 0 0; color: var(--ink-soft); }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+/* Boutons */
+.btn {
+  font: inherit; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .55rem 1rem; border-radius: var(--radius);
+  border: 1px solid var(--ink); background: transparent; color: var(--ink);
+  text-decoration: none;
+}
+.btn:hover { background: rgba(29, 39, 51, .06); }
+.btn-primary { background: var(--signal); border-color: var(--signal); color: var(--signal-ink); }
+.btn-primary:hover { background: #ffc92a; }
+.btn-danger { border-color: var(--danger); color: var(--danger); }
+.btn-danger:hover { background: rgba(200, 56, 47, .08); }
+.btn-small { padding: .25rem .65rem; font-size: .85rem; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* Formulaires */
+label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: .25rem; }
+input, select, textarea {
+  width: 100%; font: inherit; color: inherit;
+  padding: .55rem .7rem; background: #fff;
+  border: 1px solid #b7c0ca; border-radius: var(--radius);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--ink); }
+.field-error { color: var(--danger); font-size: .85rem; margin-top: .2rem; }
+.grid-form { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.full { grid-column: 1 / -1; }
+
+/* Tableaux */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .7rem .75rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-size: .85rem; color: var(--ink-soft); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: #f7f9fb; }
+
+/* Messages */
+.alert { padding: .75rem 1rem; border-radius: var(--radius); margin-bottom: 1rem; border: 1px solid; }
+.alert-error { background: #fdeceb; border-color: #f1b8b4; color: #7d1f19; }
+.alert-ok { background: #e8f4ee; border-color: #b4d9c6; color: #1b4d37; }
+.empty { padding: 2rem 1rem; text-align: center; color: var(--ink-soft); }
+
+.tag {
+  display: inline-block; padding: .1rem .55rem; border-radius: 999px;
+  font-size: .8rem; font-weight: 600; background: #e3e8ed;
+}
+.tag-in { background: #dcefe5; color: #1b4d37; }
+.tag-out { background: #fbe0de; color: #7d1f19; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: background-color .15s; }
+}
+
+/* Pastille « code entrepôt · quantité » */
+.chip {
+  display: inline-block; padding: .1rem .5rem; margin: 0 .3rem .25rem 0;
+  border: 1px solid var(--line); border-radius: 4px; background: #f4f6f8;
+  font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+
+.tag-warn { background: #fdecc8; color: #6b3f00; }
+.chip-alert { border-color: var(--warn); background: #fdf1dc; color: #6b3f00; }
+
+/* Pastille d'un produit jamais stocké dans l'entrepôt (quantité 0) */
+.chip-vide { color: var(--ink-soft); background: transparent; border-style: dashed; }
